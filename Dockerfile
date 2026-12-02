@@ -19,6 +19,10 @@ RUN apt-get update && apt-get install -y --no-install-recommends unzip jq && rm 
 USER steam
 WORKDIR /home/steam
 
+# Cache-bust: CI passes a unique value per run so the 'latest' Soccer Mod lookup
+# and downloads below always run instead of reusing a cached (older) release
+ARG CACHE_BUST=0
+
 # Resolve actual version tag if 'latest' is specified
 # This gets the real version number (e.g., v1.4.12) for proper filename matching
 RUN if [ "$SOCCER_MOD_VERSION" = "latest" ]; then \
