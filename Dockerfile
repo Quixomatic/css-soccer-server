@@ -26,10 +26,11 @@ ARG CACHE_BUST=0
 # Resolve actual version tag if 'latest' is specified
 # This gets the real version number (e.g., v1.4.12) for proper filename matching
 RUN if [ "$SOCCER_MOD_VERSION" = "latest" ]; then \
-        ACTUAL_VERSION=$(wget -qO- https://api.github.com/repos/Quixomatic/soccer-mod/releases/latest | jq -r .tag_name); \
+        ACTUAL_VERSION=$(curl -fsSLI -o /dev/null -w '%{url_effective}' --retry 3 https://github.com/Quixomatic/soccer-mod/releases/latest | sed 's#.*/tag/##'); \
     else \
         ACTUAL_VERSION="$SOCCER_MOD_VERSION"; \
     fi && \
+    [ -n "$ACTUAL_VERSION" ] && [ "$ACTUAL_VERSION" != "latest" ] && \
     echo "Soccer Mod version: ${ACTUAL_VERSION}" && \
     echo "$ACTUAL_VERSION" > /tmp/soccer_mod_version.txt
 
