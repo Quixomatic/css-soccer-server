@@ -4,6 +4,11 @@ All notable changes to the CSS Soccer Server will be documented in this file.
 
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.1] - 2026-12-18
+
+### Changed
+- Rebuilt on css-server 1.1.2 (latest CS:S dedicated server files from Steam, SourceMod 1.12 git7267) with Soccer Mod v1.5.27
+
 ## [1.1.0] - 2026-12-02
 
 ### Added
