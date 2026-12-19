@@ -4,6 +4,11 @@ All notable changes to the CSS Soccer Server will be documented in this file.
 
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.2] - 2026-12-19
+
+### Fixed
+- Server crash on round start on 64-bit Linux after the CS:S Dec 15, 2026 update: built on css-server 1.1.3, which ships a SourceMod gamedata override with corrected linux64 team score offsets (Soccer Mod sets the team score every round)
+
 ## [1.1.1] - 2026-12-18
 
 ### Changed
